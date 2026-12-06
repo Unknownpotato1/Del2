@@ -254,6 +254,19 @@
 ></script>
 
 {% stylesheet %}
+      /* ============================================================
+         TEMPORARY SYNC TEST - RED HEADER
+         Purpose: verify that GitHub pushes auto-sync to Shopify.
+         TODO: remove this block once sync is confirmed working.
+         ============================================================ */
+      header-component,
+      header-component .header__row,
+      header-component .header__row--top,
+      header-component .header__row--bottom,
+      header-component .header__columns {
+        background-color: red !important;
+      }
+
       body {
         --header-height: 0px;
         --header-group-height: var(--header-height);
