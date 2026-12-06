@@ -179,6 +179,12 @@
       {% endfor %}
     {% endcapture %}
 
+    {% if all_media.size > 1 %}
+      {% capture card_gallery_dots %}
+        {% render 'card-gallery-dots' %}
+      {% endcapture %}
+    {% endif %}
+
     {% assign slideshow_attributes = '' %}
     {% if hover_behavior == 'none' %}
       {% assign slideshow_attributes = 'disabled="true"' %}
@@ -189,6 +195,7 @@
       slides: slides,
       slide_count: all_media.size,
       show_arrows: show_arrows,
+      controls: card_gallery_dots,
       attributes: slideshow_attributes
     %}
   {% elsif product != blank and product.media.size == 0 %}
