@@ -5,12 +5,23 @@
   so the number of dots always matches the slides that are currently visible, including when
   variant-specific media is hidden by the slideshow.
 
-  Rendered as the `controls` of the card gallery slideshow, see snippets/card-gallery.liquid.
+  Rendered as the `controls` of the card gallery slideshow, see snippets/card-gallery.liquid,
+  and of the product media gallery slideshow, see blocks/_product-media-gallery.liquid.
+
+  @param {string} [class] - Additional classes to apply to the dots element. The
+    `card-gallery__dots` class is always applied.
 
   @see assets/card-gallery-dots.js
 {%- enddoc -%}
 
-<card-gallery-dots class="card-gallery__dots" hidden>
+{%- liquid
+  assign dots_class = 'card-gallery__dots'
+  if class != blank
+    assign dots_class = class | append: ' card-gallery__dots'
+  endif
+-%}
+
+<card-gallery-dots class="{{ dots_class }}" hidden>
   <ol
     class="card-gallery-dots__list"
     data-slide-status-template="{{ 'accessibility.slide_status' | t: index: '__index__', length: '__count__' | escape }}"

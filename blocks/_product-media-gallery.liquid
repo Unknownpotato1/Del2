@@ -366,23 +366,31 @@
 
       {% if render_slideshow_controls %}
 
-        {%- render 'slideshow-controls',
+        {% if slideshow_controls_style == 'dots' %}
 
-          class: slideshow_controls_class,
+          {%- render 'card-gallery-dots', class: slideshow_controls_class -%}
 
-          style: slideshow_controls_style,
+        {% else %}
 
-          item_count: sorted_media.size,
+          {%- render 'slideshow-controls',
 
-          thumbnails: sorted_media,
+            class: slideshow_controls_class,
 
-          controls_on_media: controls_on_media,
+            style: slideshow_controls_style,
 
-          pagination_position: pagination_position,
+            item_count: sorted_media.size,
 
-          aspect_ratio: block.settings.aspect_ratio
+            thumbnails: sorted_media,
 
-        -%}
+            controls_on_media: controls_on_media,
+
+            pagination_position: pagination_position,
+
+            aspect_ratio: block.settings.aspect_ratio
+
+          -%}
+
+        {% endif %}
 
       {% endif %}
 
@@ -390,19 +398,27 @@
 
       {% if render_mobile_slideshow_controls %}
 
-        {%- render 'slideshow-controls',
+        {% if block.settings.slideshow_mobile_controls_style == 'dots' %}
 
-          class: 'desktop:hidden media-gallery__mobile-controls',
+          {%- render 'card-gallery-dots', class: 'desktop:hidden media-gallery__mobile-controls' -%}
 
-          style: block.settings.slideshow_mobile_controls_style,
+        {% else %}
 
-          item_count: sorted_media.size,
+          {%- render 'slideshow-controls',
 
-          controls_on_media: true,
+            class: 'desktop:hidden media-gallery__mobile-controls',
 
-          pagination_position: 'center',
+            style: block.settings.slideshow_mobile_controls_style,
 
-        -%}
+            item_count: sorted_media.size,
+
+            controls_on_media: true,
+
+            pagination_position: 'center',
+
+          -%}
+
+        {% endif %}
 
       {% endif %}
 
