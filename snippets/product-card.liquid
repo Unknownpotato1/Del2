@@ -152,4 +152,79 @@
       display: grid;
     }
   }
+
+  /* ============================================================
+     Premium card look (customization): product cards on grids
+     (collection, search, homepage product lists, recommendations)
+     render as white rounded cards with a soft shadow, image
+     edge-to-edge on top, inset text. Dense zoom-out view stays
+     minimal.
+     ============================================================ */
+  :is(.product-grid__item, .resource-list__item) .product-card__content {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow:
+      0 1px 2px rgb(28 25 23 / 0.04),
+      0 6px 16px rgb(28 25 23 / 0.06);
+    outline: 1px solid rgb(28 25 23 / 0.05);
+    outline-offset: -1px;
+  }
+
+  /* Text block inset (image stays edge-to-edge) */
+  :is(.product-grid__item, .resource-list__item) .product-card__content > .group-block {
+    padding: 2px 16px 18px;
+  }
+
+  /* Title spans the card width and clamps to two lines for tidy cards */
+  :is(.product-grid__item, .resource-list__item) .product-card__content .text-block {
+    width: 100%;
+  }
+
+  :is(.product-grid__item, .resource-list__item) .product-card__content .text-block > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /* Slightly tighter cards on mobile */
+  @media screen and (width < 750px) {
+    :is(.product-grid__item, .resource-list__item) .product-card__content {
+      border-radius: 14px;
+    }
+
+    :is(.product-grid__item, .resource-list__item) .product-card__content > .group-block {
+      padding: 0 12px 14px;
+    }
+  }
+
+  /* Gentle lift on hover (pointer devices, motion allowed) */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.product-grid__item, .resource-list__item) .product-card__content {
+      transition:
+        transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    :is(.product-grid__item, .resource-list__item) .product-card__content:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 2px 4px rgb(28 25 23 / 0.05),
+        0 16px 32px rgb(28 25 23 / 0.1);
+    }
+  }
+
+  /* Dense zoom-out grid view: keep it minimal, no card chrome */
+  ul[product-grid-view='zoom-out'] .product-card__content {
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+    border-radius: 0;
+  }
+
+  ul[product-grid-view='zoom-out'] .product-card__content:hover {
+    transform: none;
+    box-shadow: none;
+  }
 {% endstylesheet %}
